@@ -15,3 +15,17 @@ jobs:
       - name: Count lines
         run: wc -l helloworld.js > /tmp/linesofcode.txt
 
+      - name: Send email
+        uses: devellany/send-mailer@v1.0.2
+        with:
+            host: smtp.google.com
+            port: 465
+            account: ${{secrets.ACCOUNT}}
+            password: ${{secrets.MAIL_PASSWORD}}
+            sender: eren
+            from: ${{secrets.MAIL_ADDRESS}}
+            to: examencloudsystemen_eren@gmail.com
+            subject: Lines of code.
+            body: Zie bijlage voor aantal regels code.
+            contentType: text/plain
+            attachments: '[{"path":"/tmp/linesofcode.txt"}]'
