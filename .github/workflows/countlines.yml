@@ -1,0 +1,17 @@
+name: Count lines of code
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  count-lines:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Count lines
+        run: wc -l helloworld.js > /tmp/linesofcode.txt
+

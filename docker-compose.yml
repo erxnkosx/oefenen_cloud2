@@ -1,0 +1,16 @@
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "15672:15672"
+
+  sender:
+    build: ./sender
+    ports:
+      - "4321:5000"
+    depends_on:
+      - rabbitmq
+  receiver:
+    build: ./receiver
+    depends_on:
+      - rabbitmq
